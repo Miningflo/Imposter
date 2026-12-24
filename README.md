@@ -20,5 +20,6 @@ Woorden toevoegen kan in `js/words.js`.
 
 ## Publiceren
 
-Elke push naar `master` test en publiceert het spel via `.github/workflows/pages.yml`.
-Zet hiervoor eenmalig **Settings → Pages → Source** op **GitHub Actions**.
+GitHub Pages publiceert rechtstreeks vanaf de root van `master`
+(**Settings → Pages → Deploy from a branch**). Elke push naar `master` komt dus online.
+De tests draaien via `.github/workflows/test.yml`.
