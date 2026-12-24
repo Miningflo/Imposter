@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as spel from '../js/game.js';
 import { CATEGORIEEN } from '../js/words.js';
+import { codeerRonde, decodeerRonde } from '../js/delen.js';
+
+test('een ronde overleeft de reis door een link', () => {
+  const namen = ['Zoë', 'Joris <b>', 'Ünal'];
+  const ronde = { code: 'ABCD', ...spel.maakRonde(namen, { undercovers: 0, blancos: 1 }, ['Döner', 'Kapsalon']) };
+  const data = codeerRonde(ronde);
+  assert.match(data, /^[\w-]+$/);
+  const terug = decodeerRonde(data);
+  assert.equal(terug.code, 'ABCD');
+  assert.deepEqual(terug.spelers, ronde.spelers.map(({ naam, rol, woord }) => ({ naam, rol, woord })));
+  assert.equal(decodeerRonde('onzin'), null);
+  assert.equal(decodeerRonde(data.slice(0, 20)), null);
+});
 
 test('woordparen zijn compleet en uniek', () => {
   const alle = CATEGORIEEN.flatMap((c) => c.paren);

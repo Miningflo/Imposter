@@ -1,7 +1,7 @@
 // Netwerk eerst (dus updates komen meteen binnen), cache als er geen verbinding is.
-const CACHE = 'imposter-v2';
+const CACHE = 'imposter-v3';
 const BESTANDEN = [
-  './', 'index.html', 'style.css', 'fonts/outfit.woff2', 'js/app.js', 'js/game.js', 'js/words.js',
+  './', 'index.html', 'style.css', 'fonts/outfit.woff2', 'js/app.js', 'js/game.js', 'js/words.js', 'js/delen.js', 'js/qrcode.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
 ];
 

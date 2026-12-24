@@ -3,6 +3,8 @@ import {
   ROL, MIN_SPELERS, MAX_SPELERS, maxIndringers, begrensAantallen, zetAantal, kiesPaar,
   maakRonde, spreekvolgorde, uitslagNaStemmen, goedGeraden, puntenVoor,
 } from './game.js';
+import { nieuweCode, codeerRonde, decodeerRonde } from './delen.js';
+import { qrcode } from './qrcode.js';
 
 const SLEUTEL = 'imposter-nl-v1';
 const ROLNAAM = { burger: 'Burger', undercover: 'Undercover', blanco: 'Meneer Blanco' };
@@ -17,6 +19,7 @@ const standaard = () => ({
   gebruikt: [],
   scores: {},
   ronde: null,
+  eigenTelefoons: false,
 });
 
 function laad() {
@@ -92,17 +95,23 @@ function start() {
       h('img', { src: 'icons/icon.svg', alt: '', width: 120, height: 120 }),
       h('h1', {}, 'Imposter'),
       h('p', {}, 'Iemand heeft nét een ander woord. Kunnen jullie ontdekken wie?')),
-    knop('Nieuw spel', () => ga('opzet'), 'primair'),
+    knop('📱 Eén telefoon doorgeven', () => kiesStand(false), 'primair'),
+    knop('📲 Iedereen op eigen telefoon', () => kiesStand(true), 'primair'),
     knop('Spelregels', () => ga('regels')),
     heeftScores && knop('Scorebord', () => ga('scores')),
   ];
+}
+
+function kiesStand(eigenTelefoons) {
+  staat.eigenTelefoons = eigenTelefoons;
+  ga('opzet');
 }
 
 function regels() {
   return [
     h('h2', {}, 'Spelregels'),
     h('div', { class: 'kaart tekst' },
-      h('p', {}, 'Speel met 3 tot 30 mensen en één telefoon. Iedereen bekijkt om de beurt in het geheim zijn of haar rol en woord.'),
+      h('p', {}, 'Speel met 3 tot 30 mensen. Geef één telefoon door, of laat iedereen een QR-code scannen en op de eigen telefoon de rol en het woord bekijken.'),
       h('h3', {}, `${ROLEMOJI.burger} Burgers`),
       h('p', {}, 'Krijgen allemaal hetzelfde woord. Zij winnen als ze alle indringers in één keer aanwijzen.'),
       h('h3', {}, `${ROLEMOJI.undercover} Undercover`),
@@ -139,6 +148,7 @@ function opzet() {
 
   return [
     h('h2', {}, 'Wie doet er mee?'),
+    h('p', { class: 'klein' }, staat.eigenTelefoons ? '📲 Iedereen op eigen telefoon' : '📱 Eén telefoon doorgeven'),
     h('div', { class: 'kaart' },
       h('p', { class: 'klein' }, 'Zet de namen in de volgorde waarin jullie in de kring zitten.'),
       staat.namen.map((naam, i) =>
@@ -188,10 +198,13 @@ function nieuweRonde() {
   const { paar, gebruikt } = kiesPaar(CATEGORIEEN, staat.categorieen, staat.gebruikt);
   staat.gebruikt = gebruikt;
   staat.ronde = {
+    code: nieuweCode(),
     ...maakRonde(namenSchoon(), begrensAantallen(staat.namen.length, staat.undercovers, staat.blancos), paar),
     beurt: 0, zichtbaar: false, volgorde: [], verdacht: [], teRaden: [], uitslag: null, punten: null,
   };
-  ga('uitdelen');
+  if (!staat.eigenTelefoons) return ga('uitdelen');
+  staat.ronde.volgorde = spreekvolgorde(staat.ronde.spelers);
+  ga('delen');
 }
 
 /** Lange woorden krijgen kleinere letters, zodat ze niet middenin breken. */
@@ -246,6 +259,112 @@ function uitdelen() {
   ];
 }
 
+function qrPlaatje(tekst) {
+  const qr = qrcode(0, 'L');
+  qr.addData(tekst);
+  qr.make();
+  const n = qr.getModuleCount();
+  const cel = 8;
+  const rand = 4 * cel;
+  const canvas = h('canvas', {
+    class: 'qr', width: n * cel + 2 * rand, height: n * cel + 2 * rand,
+    role: 'img', 'aria-label': 'QR-code om mee te doen', 'data-link': tekst,
+  });
+  const c = canvas.getContext('2d');
+  c.fillStyle = '#fff';
+  c.fillRect(0, 0, canvas.width, canvas.height);
+  c.fillStyle = '#000';
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) if (qr.isDark(y, x)) c.fillRect(rand + x * cel, rand + y * cel, cel, cel);
+  }
+  return canvas;
+}
+
+function delen() {
+  const r = staat.ronde;
+  const link = `${location.origin}${location.pathname}#s=${codeerRonde(r)}`;
+  const deelknop = knop('Link delen', async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: 'Imposter', url: link });
+      else {
+        await navigator.clipboard.writeText(link);
+        deelknop.textContent = 'Link gekopieerd ✓';
+      }
+    } catch { /* delen geannuleerd */ }
+  });
+  return [
+    h('h2', {}, 'Scan en doe mee'),
+    h('p', {}, 'Iedereen scant deze code met de camera en tikt op de eigen naam.'),
+    h('div', { class: 'kaart qrkaart' }, qrPlaatje(link), h('p', { class: 'klein' }, `Ronde ${r.code}`)),
+    deelknop,
+    knop('Mijn woord op deze telefoon', () => { r.terug = 'delen'; ga('spiek'); }),
+    knop('Iedereen klaar, naar de hints', () => ga('hints'), 'primair'),
+  ];
+}
+
+// ---------- Meespelen via een gedeelde link ----------
+
+const GASTSLEUTEL = 'imposter-nl-gast';
+let gast = null;
+
+function leesLink() {
+  const data = location.hash.startsWith('#s=') ? location.hash.slice(3) : null;
+  if (data == null) { gast = null; return; }
+  const ronde = decodeerRonde(data);
+  gast = { ronde, ik: null, zichtbaar: false };
+  // Na herladen blijft dezelfde naam gekozen.
+  try {
+    const eerder = JSON.parse(localStorage.getItem(GASTSLEUTEL));
+    if (ronde && eerder?.data === data) gast.ik = eerder.ik;
+  } catch { /* privémodus */ }
+}
+
+function kiesGast(ik) {
+  gast.ik = ik;
+  gast.zichtbaar = false;
+  try {
+    localStorage.setItem(GASTSLEUTEL, JSON.stringify({ data: location.hash.slice(3), ik }));
+  } catch { /* privémodus */ }
+  teken();
+}
+
+function verlaatGast() {
+  history.replaceState(null, '', location.pathname);
+  gast = null;
+  ga('start');
+}
+
+function meedoen() {
+  const { ronde, ik, zichtbaar } = gast;
+  if (!ronde) {
+    return [
+      h('h2', {}, 'Deze link werkt niet'),
+      h('p', {}, 'Scan de QR-code opnieuw.'),
+      knop('Naar het spel', verlaatGast, 'primair'),
+    ];
+  }
+  const speler = ronde.spelers[ik];
+  if (!speler) {
+    return [
+      h('h2', {}, 'Wie ben jij?'),
+      h('p', {}, `Ronde ${ronde.code}. Tik op je eigen naam.`),
+      h('div', { class: 'namen' },
+        ronde.spelers.map((s, i) => knop(s.naam, () => {
+          if (confirm(`Ben jij echt ${s.naam}?`)) kiesGast(i);
+        }))),
+      knop('Zelf een spel starten', verlaatGast, 'stil'),
+    ];
+  }
+  return [
+    h('p', { class: 'voortgang' }, `${speler.naam} · ronde ${ronde.code}`),
+    h('div', { class: 'kaart groot' },
+      zichtbaar ? geheim(speler) : h('p', { class: 'klein' }, 'Houd je scherm voor jezelf.')),
+    knop(zichtbaar ? 'Verberg' : 'Toon mijn rol en woord', () => { gast.zichtbaar = !zichtbaar; teken(); }, 'primair'),
+    h('p', { class: 'klein voortgang' }, 'Scan bij een nieuwe ronde de nieuwe QR-code.'),
+    knop('Niet jij?', () => { if (confirm('Een andere naam kiezen?')) kiesGast(null); }, 'stil'),
+  ];
+}
+
 function hints() {
   const r = staat.ronde;
   return [
@@ -253,7 +372,8 @@ function hints() {
     h('p', {}, 'Iedereen geeft één hint over zijn of haar woord. Volg deze volgorde:'),
     h('ol', { class: 'kaart volgorde' }, r.volgorde.map((i) => h('li', {}, r.spelers[i].naam))),
     knop('Naar de stemming', () => ga('stemmen'), 'primair'),
-    knop('Woord vergeten?', () => ga('spiek'), 'stil'),
+    knop('Woord vergeten?', () => { r.terug = 'hints'; ga('spiek'); }, 'stil'),
+    staat.eigenTelefoons && knop('QR-code opnieuw tonen', () => ga('delen'), 'stil'),
   ];
 }
 
@@ -266,7 +386,7 @@ function spiek() {
     const speler = r.spelers[spieker];
     return [
       h('div', { class: 'kaart groot' }, geheim(speler)),
-      knop('Verberg', () => { spieker = null; ga('hints'); }, 'primair'),
+      knop('Verberg', () => { spieker = null; ga(r.terug || 'hints'); }, 'primair'),
     ];
   }
   return [
@@ -276,7 +396,7 @@ function spiek() {
       r.spelers.map((s, i) => knop(s.naam, () => {
         if (confirm(`Ben jij echt ${s.naam}?`)) { spieker = i; teken(); }
       }))),
-    knop('Terug', () => ga('hints'), 'stil'),
+    knop('Terug', () => ga(r.terug || 'hints'), 'stil'),
   ];
 }
 
@@ -413,12 +533,29 @@ function scores() {
   ];
 }
 
-const SCHERMEN = { start, regels, opzet, uitdelen, hints, spiek, stemmen, onthulling, raden, misgok, einde, scores };
-const TIJDENS_RONDE = ['uitdelen', 'hints', 'spiek', 'stemmen', 'onthulling', 'raden', 'misgok'];
+const SCHERMEN = { start, regels, opzet, uitdelen, delen, hints, spiek, stemmen, onthulling, raden, misgok, einde, scores };
+const TIJDENS_RONDE = ['uitdelen', 'delen', 'hints', 'spiek', 'stemmen', 'onthulling', 'raden', 'misgok'];
 
 let vorigBeeld = '';
 
+function toon(balk, inhoud, beeld) {
+  // Alleen bij een ander scherm animeren, niet bij elke tik.
+  app.classList.toggle('nieuw', beeld !== vorigBeeld);
+  vorigBeeld = beeld;
+  app.replaceChildren(h('div', { class: 'balk' }, balk), ...[inhoud].flat(2).filter(Boolean));
+}
+
+function themaKnop() {
+  return knop(isDonker() ? '☀️' : '🌙', () => {
+    zetThema(isDonker() ? 'light' : 'dark');
+    try { localStorage.setItem(THEMASLEUTEL, document.documentElement.dataset.theme); } catch { /* privémodus */ }
+    teken();
+  }, 'klein-knop thema', { 'aria-label': isDonker() ? 'Licht thema' : 'Donker thema' });
+}
+
 function teken() {
+  // Een gast raakt het opgeslagen spel op deze telefoon niet aan.
+  if (gast) return toon([themaKnop()], meedoen(), ['gast', gast.ik, gast.zichtbaar].join());
   if (!SCHERMEN[staat.scherm] || (!staat.ronde && [...TIJDENS_RONDE, 'einde'].includes(staat.scherm))) {
     staat.scherm = 'start';
   }
@@ -428,25 +565,17 @@ function teken() {
     spieker = null;
     ga('opzet');
   }, 'klein-knop');
-  const thema = knop(isDonker() ? '☀️' : '🌙', () => {
-    zetThema(isDonker() ? 'light' : 'dark');
-    try { localStorage.setItem(THEMASLEUTEL, document.documentElement.dataset.theme); } catch { /* privémodus */ }
-    teken();
-  }, 'klein-knop thema', { 'aria-label': isDonker() ? 'Licht thema' : 'Donker thema' });
-
-  // Alleen bij een ander scherm animeren, niet bij elke tik.
   const beeld = [staat.scherm, staat.ronde?.beurt, staat.ronde?.zichtbaar].join();
-  app.classList.toggle('nieuw', beeld !== vorigBeeld);
-  vorigBeeld = beeld;
-
-  const inhoud = [SCHERMEN[staat.scherm]()].flat(2).filter(Boolean);
-  app.replaceChildren(h('div', { class: 'balk' }, stop, thema), ...inhoud);
+  toon([stop, themaKnop()].filter(Boolean), SCHERMEN[staat.scherm](), beeld);
   bewaar();
 }
 
 // Na herladen moet de speler zelf weer op de knop tikken.
 if (staat.ronde) staat.ronde.zichtbaar = false;
 zetThema(document.documentElement.dataset.theme);
+leesLink();
 teken();
+// Een nieuwe QR-code openen in hetzelfde tabblad wisselt alleen het deel na '#'.
+window.addEventListener('hashchange', () => { leesLink(); teken(); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
