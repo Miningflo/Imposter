@@ -1,14 +1,18 @@
 // Netwerk eerst (dus updates komen meteen binnen), cache als er geen verbinding is.
-const CACHE = 'imposter-v1';
+const CACHE = 'imposter-v2';
 const BESTANDEN = [
-  './', 'index.html', 'style.css', 'js/app.js', 'js/game.js', 'js/words.js',
+  './', 'index.html', 'style.css', 'fonts/outfit.woff2', 'js/app.js', 'js/game.js', 'js/words.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BESTANDEN)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys()
+    .then((namen) => Promise.all(namen.filter((n) => n.startsWith('imposter-') && n !== CACHE).map((n) => caches.delete(n))))
+    .then(() => self.clients.claim()),
+));
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;

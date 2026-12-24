@@ -27,6 +27,9 @@ function laad() {
   }
 }
 
+const THEMASLEUTEL = 'imposter-nl-thema';
+const systeemDonker = matchMedia('(prefers-color-scheme: dark)');
+
 const staat = laad();
 const app = document.querySelector('#app');
 
@@ -39,6 +42,20 @@ function ga(scherm) {
   teken();
   window.scrollTo(0, 0);
 }
+
+const isDonker = () => document.documentElement.dataset.theme === 'dark';
+
+function zetThema(thema) {
+  document.documentElement.dataset.theme = thema;
+  document.querySelector('meta[name="theme-color"]').content = thema === 'dark' ? '#0d0f1a' : '#f4f4f8';
+}
+
+// Zonder eigen keuze volgt het spel de instelling van de telefoon.
+systeemDonker.addEventListener('change', (e) => {
+  try { if (localStorage.getItem(THEMASLEUTEL)) return; } catch { /* privémodus */ }
+  zetThema(e.matches ? 'dark' : 'light');
+  teken();
+});
 
 /** Kleine DOM-helper. Namen van spelers gaan altijd als tekst naar binnen. */
 function h(tag, eigenschappen = {}, ...kinderen) {
@@ -179,11 +196,14 @@ function nieuweRonde() {
   ga('uitdelen');
 }
 
+/** Lange woorden krijgen kleinere letters, zodat ze niet middenin breken. */
+const woordKlasse = (woord) => (woord.split(/[\s-]/).some((deel) => deel.length > 11) ? 'woord lang' : 'woord');
+
 function geheim(speler) {
   return speler.rol === ROL.BLANCO
     ? [h('p', { class: 'klein' }, 'Jij bent'), h('p', { class: 'woord' }, 'Meneer Blanco'),
       h('p', { class: 'klein' }, 'Je hebt geen woord. Luister goed en bluf!')]
-    : [h('p', { class: 'klein' }, 'Jouw woord is'), h('p', { class: 'woord' }, speler.woord),
+    : [h('p', { class: 'klein' }, 'Jouw woord is'), h('p', { class: woordKlasse(speler.woord) }, speler.woord),
       h('p', { class: 'klein' }, 'Onthoud het en laat niemand meekijken.')];
 }
 
@@ -191,6 +211,14 @@ function uitdelen() {
   const r = staat.ronde;
   const speler = r.spelers[r.beurt];
   const laatste = r.beurt === r.spelers.length - 1;
+
+  // Een dubbeltik mag niet meteen het woord van de volgende speler tonen.
+  const vanaf = performance.now() + 400;
+  const toon = () => {
+    if (performance.now() < vanaf) return;
+    r.zichtbaar = true;
+    teken();
+  };
 
   const verder = () => {
     r.zichtbaar = false;
@@ -208,7 +236,7 @@ function uitdelen() {
           h('p', { class: 'klein' }, 'Alleen jij mag kijken.')]),
     r.zichtbaar
       ? knop(laatste ? 'Verberg en begin' : 'Verberg en geef door', verder, 'primair')
-      : knop(`Ik ben ${speler.naam}, toon mijn woord`, () => { r.zichtbaar = true; teken(); }, 'primair'),
+      : knop(`Ik ben ${speler.naam}, toon mijn woord`, toon, 'primair'),
   ];
 }
 
@@ -238,9 +266,10 @@ function spiek() {
   return [
     h('h2', {}, 'Wie ben je?'),
     h('p', {}, 'Neem de telefoon en tik op je eigen naam. Niet spieken bij een ander!'),
-    r.spelers.map((s, i) => knop(s.naam, () => {
-      if (confirm(`Ben jij echt ${s.naam}?`)) { spieker = i; teken(); }
-    })),
+    h('div', { class: 'namen' },
+      r.spelers.map((s, i) => knop(s.naam, () => {
+        if (confirm(`Ben jij echt ${s.naam}?`)) { spieker = i; teken(); }
+      }))),
     knop('Terug', () => ga('hints'), 'stil'),
   ];
 }
@@ -381,6 +410,8 @@ function scores() {
 const SCHERMEN = { start, regels, opzet, uitdelen, hints, spiek, stemmen, onthulling, raden, misgok, einde, scores };
 const TIJDENS_RONDE = ['uitdelen', 'hints', 'spiek', 'stemmen', 'onthulling', 'raden', 'misgok'];
 
+let vorigBeeld = '';
+
 function teken() {
   if (!SCHERMEN[staat.scherm] || (!staat.ronde && [...TIJDENS_RONDE, 'einde'].includes(staat.scherm))) {
     staat.scherm = 'start';
@@ -390,13 +421,26 @@ function teken() {
     staat.ronde = null;
     spieker = null;
     ga('opzet');
-  }, 'stop');
-  app.replaceChildren(...[stop, ...SCHERMEN[staat.scherm]()].flat().filter(Boolean));
+  }, 'klein-knop');
+  const thema = knop(isDonker() ? '☀️' : '🌙', () => {
+    zetThema(isDonker() ? 'light' : 'dark');
+    try { localStorage.setItem(THEMASLEUTEL, document.documentElement.dataset.theme); } catch { /* privémodus */ }
+    teken();
+  }, 'klein-knop thema', { 'aria-label': isDonker() ? 'Licht thema' : 'Donker thema' });
+
+  // Alleen bij een ander scherm animeren, niet bij elke tik.
+  const beeld = [staat.scherm, staat.ronde?.beurt, staat.ronde?.zichtbaar].join();
+  app.classList.toggle('nieuw', beeld !== vorigBeeld);
+  vorigBeeld = beeld;
+
+  const inhoud = [SCHERMEN[staat.scherm]()].flat(2).filter(Boolean);
+  app.replaceChildren(h('div', { class: 'balk' }, stop, thema), ...inhoud);
   bewaar();
 }
 
 // Na herladen moet de speler zelf weer op de knop tikken.
 if (staat.ronde) staat.ronde.zichtbaar = false;
+zetThema(document.documentElement.dataset.theme);
 teken();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

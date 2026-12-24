@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Imposter: het Nederlandse feestspel</title>
   <meta name="description" content="Iemand heeft nét een ander woord. Misschien ben jij het zelf. Speel met 3 tot 30 mensen op één telefoon.">
-  <meta name="theme-color" content="#16357a">
+  <meta name="theme-color" content="#f4f4f8">
+  <script>
+    // Vóór het tekenen, zodat het donkere thema niet eerst wit flitst.
+    let thema;
+    try { thema = localStorage.getItem('imposter-nl-thema'); } catch {}
+    document.documentElement.dataset.theme = thema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="js/app.js"></script>
 </head>
