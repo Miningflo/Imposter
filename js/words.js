@@ -31,6 +31,28 @@ export const CATEGORIEEN = [
       Chocomel | Fristi
       Kaas | Boter
       Patat | Chips
+      Boerenkool | Spinazie
+      Gehaktbal | Slavink
+      Rookworst | Knakworst
+      Kaassoufflé | Loempia
+      Muisjes | Hagelslag
+      Stroop | Honing
+      Krentenbol | Rozijnenbrood
+      Kruidnoten | Pepernoten
+      Chocoladeletter | Marsepein
+      Bossche bol | Moorkop
+      Boterkoek | Cake
+      Gevulde koek | Roze koek
+      Advocaat | Slagroom
+      Karnemelk | Melk
+      Ranja | Limonade
+      Zuurkool | Rode kool
+      Asperges | Witlof
+      Kopstootje | Shotje
+      Tosti | Uitsmijter
+      Sateetje | Shoarma
+      Nasi | Bami
+      Rijstepap | Griesmeel
     `),
   },
   {
@@ -58,6 +80,26 @@ export const CATEGORIEEN = [
       Regenjas | Paraplu
       Markt | Braderie
       Kermis | Pretpark
+      Deltawerken | Afsluitdijk
+      Draaiorgel | Accordeon
+      Delfts blauw | Porselein
+      Vrijmarkt | Kofferbakverkoop
+      Dodenherdenking | Bevrijdingsdag
+      Prinsjesdag | Verkiezingen
+      Koning | Burgemeester
+      Avondvierdaagse | Schoolreisje
+      Sint-Maarten | Halloween
+      Oud en nieuw | Verjaardag
+      Trein | Tram
+      OV-chipkaart | Bankpas
+      Hunebed | Grafsteen
+      Strandtent | Terras
+      Volkstuin | Balkon
+      Rijtjeshuis | Appartement
+      Woonboot | Tiny house
+      Hagel | Sneeuw
+      Mist | Motregen
+      Zeeland | Friesland
     `),
   },
   {
@@ -78,6 +120,21 @@ export const CATEGORIEEN = [
       Koers | Veldrijden
       Kot | Studio
       Braderie | Rommelmarkt
+      Pistolet | Sandwich
+      Speculoos | Boterwafel
+      Luikse wafel | Brusselse wafel
+      Waterzooi | Vissoep
+      Bicky burger | Hamburger
+      Filet américain | Préparé
+      Geuze | Kriek
+      Gentse Feesten | Tomorrowland
+      Ardennen | Kempen
+      De Kust | De Zee
+      Grote Markt | Dorpsplein
+      Stripverhaal | Tekenfilm
+      Kuifje | Suske en Wiske
+      Jenevercafé | Bruine kroeg
+      Fanfare | Harmonie
     `),
   },
   {
@@ -98,6 +155,23 @@ export const CATEGORIEEN = [
       Sportschool | Sauna
       Kerk | Kasteel
       Bos | Park
+      Utrecht | Leiden
+      Den Haag | Brussel
+      Maastricht | Luik
+      Brugge | Gent
+      Waddenzee | Noordzee
+      Camping | Jachthaven
+      Station | Bushalte
+      Tankstation | Wegrestaurant
+      School | Universiteit
+      Kantine | Restaurant
+      Museum | Galerie
+      Dierentuin | Kinderboerderij
+      Kroeg | Discotheek
+      Bouwmarkt | Tuincentrum
+      Kringloopwinkel | Antiekwinkel
+      Parkeergarage | Fietsenstalling
+      Zolder | Kelder
     `),
   },
   {
@@ -117,6 +191,22 @@ export const CATEGORIEEN = [
       Kat | Hond
       Vos | Wolf
       Dolfijn | Haai
+      Grutto | Kievit
+      Mus | Merel
+      Specht | Uil
+      Zwaan | Flamingo
+      Hert | Ree
+      Eekhoorn | Hamster
+      Bever | Das
+      Kip | Kalkoen
+      Varken | Everzwijn
+      Mug | Vlieg
+      Spin | Mier
+      Slak | Regenworm
+      Leeuw | Tijger
+      Aap | Luiaard
+      Krab | Kreeft
+      Vleermuis | Zwaluw
     `),
   },
   {
@@ -137,6 +227,24 @@ export const CATEGORIEEN = [
       Vergiet | Zeef
       Rugzak | Koffer
       Bril | Verrekijker
+      Fietsbel | Claxon
+      Fietsslot | Hangslot
+      Kaasplank | Snijplank
+      Waterkoker | Koffiezetapparaat
+      Wasmachine | Vaatwasser
+      Frituurpan | Airfryer
+      Wasknijper | Paperclip
+      Emmer | Gieter
+      Ladder | Trap
+      Hamer | Schroevendraaier
+      Balpen | Potlood
+      Agenda | Kalender
+      Portemonnee | Handtas
+      Spiegel | Raam
+      Kachel | Open haard
+      Schommel | Hangmat
+      Kliko | Prullenbak
+      Sjaal | Stropdas
     `),
   },
   {
@@ -158,6 +266,24 @@ export const CATEGORIEEN = [
       Boer | Tuinman
       Brandweerman | Politieagent
       Kapper | Schoonheidsspecialist
+      Tennis | Padel
+      Jeu de boules | Kubb
+      Ganzenbord | Mens-erger-je-niet
+      Dammen | Schaken
+      Kwartetten | Memory
+      Puzzelen | Breien
+      Vissen | Kamperen
+      Zeilen | Roeien
+      Hardlopen | Wandelen
+      Kaatsen | Squash
+      Tuinieren | Klussen
+      Loodgieter | Elektricien
+      Postbode | Pakketbezorger
+      Buschauffeur | Treinconducteur
+      Dierenarts | Verpleegkundige
+      Advocaat | Rechter
+      Slager | Visboer
+      Dominee | Pastoor
     `),
   },
 ];
