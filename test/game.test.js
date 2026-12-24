@@ -23,6 +23,15 @@ test('rolaantallen blijven geldig', () => {
   }
 });
 
+test('met 3 spelers kun je wisselen tussen undercover en blanco', () => {
+  const begin = { undercovers: 1, blancos: 0 };
+  const blanco = { undercovers: 0, blancos: 1 };
+  assert.deepEqual(spel.zetAantal(3, begin, 'blancos', 1), blanco);
+  assert.deepEqual(spel.zetAantal(3, begin, 'undercovers', 0), blanco);
+  assert.deepEqual(spel.zetAantal(3, blanco, 'undercovers', 1), begin);
+  assert.deepEqual(spel.zetAantal(3, blanco, 'blancos', 0), begin);
+});
+
 test('ronde verdeelt rollen en woorden', () => {
   const { spelers, woord, anderWoord } = spel.maakRonde(
     ['a', 'b', 'c', 'd', 'e'], { undercovers: 1, blancos: 1 }, ['Koe', 'Geit']);

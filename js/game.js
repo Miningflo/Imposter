@@ -24,6 +24,16 @@ export function begrensAantallen(aantalSpelers, undercovers, blancos) {
   return { undercovers: u, blancos: b };
 }
 
+/** Zet één rolaantal; de andere rol schuift mee als dat nodig is om geldig te blijven. */
+export function zetAantal(aantalSpelers, aantallen, sleutel, waarde) {
+  const max = maxIndringers(aantalSpelers);
+  const andere = sleutel === 'undercovers' ? 'blancos' : 'undercovers';
+  const nieuw = Math.min(Math.max(waarde, 0), max);
+  let rest = Math.min(aantallen[andere], max - nieuw);
+  if (nieuw + rest === 0) rest = 1;
+  return { [sleutel]: nieuw, [andere]: rest };
+}
+
 /** Kiest een woordpaar dat nog niet gespeeld is; begint opnieuw als alles op is. */
 export function kiesPaar(categorieen, gekozen, gebruikt, rng = Math.random) {
   const alle = categorieen.filter((c) => gekozen.includes(c.id)).flatMap((c) => c.paren);

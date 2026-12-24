@@ -1,6 +1,6 @@
 import { CATEGORIEEN } from './words.js';
 import {
-  ROL, MIN_SPELERS, MAX_SPELERS, maxIndringers, begrensAantallen, kiesPaar,
+  ROL, MIN_SPELERS, MAX_SPELERS, maxIndringers, begrensAantallen, zetAantal, kiesPaar,
   maakRonde, spreekvolgorde, uitslagNaStemmen, goedGeraden, puntenVoor,
 } from './game.js';
 
@@ -124,17 +124,15 @@ function opzet() {
   const n = staat.namen.length;
   Object.assign(staat, begrensAantallen(n, staat.undercovers, staat.blancos));
   const max = maxIndringers(n);
-  const totaal = staat.undercovers + staat.blancos;
 
   const teller = (label, sleutel, uitleg) => {
     const waarde = staat[sleutel];
-    const andere = totaal - waarde;
-    const pas = (d) => () => { staat[sleutel] += d; teken(); };
+    const pas = (d) => () => { Object.assign(staat, zetAantal(n, staat, sleutel, waarde + d)); teken(); };
     return h('div', { class: 'teller' },
       h('div', {}, h('strong', {}, label), h('small', {}, uitleg)),
-      knop('−', pas(-1), 'rond', { disabled: waarde === 0 || (waarde === 1 && andere === 0), 'aria-label': `Minder: ${label}` }),
+      knop('−', pas(-1), 'rond', { disabled: waarde === 0, 'aria-label': `Minder: ${label}` }),
       h('output', {}, String(waarde)),
-      knop('+', pas(1), 'rond', { disabled: totaal >= max, 'aria-label': `Meer: ${label}` }));
+      knop('+', pas(1), 'rond', { disabled: waarde >= max, 'aria-label': `Meer: ${label}` }));
   };
 
   const fout = h('p', { class: 'fout', role: 'alert' });
