@@ -91,7 +91,7 @@ function start() {
     h('div', { class: 'held' },
       h('img', { src: 'icons/icon.svg', alt: '', width: 120, height: 120 }),
       h('h1', {}, 'Imposter'),
-      h('p', {}, 'Iemand heeft nét een ander woord. Misschien ben jij het zelf.')),
+      h('p', {}, 'Iemand heeft nét een ander woord. Kunnen jullie ontdekken wie?')),
     knop('Nieuw spel', () => ga('opzet'), 'primair'),
     knop('Spelregels', () => ga('regels')),
     heeftScores && knop('Scorebord', () => ga('scores')),
@@ -102,11 +102,11 @@ function regels() {
   return [
     h('h2', {}, 'Spelregels'),
     h('div', { class: 'kaart tekst' },
-      h('p', {}, 'Speel met 3 tot 30 mensen en één telefoon. Iedereen bekijkt om de beurt in het geheim zijn of haar woord.'),
+      h('p', {}, 'Speel met 3 tot 30 mensen en één telefoon. Iedereen bekijkt om de beurt in het geheim zijn of haar rol en woord.'),
       h('h3', {}, `${ROLEMOJI.burger} Burgers`),
       h('p', {}, 'Krijgen allemaal hetzelfde woord. Zij winnen als ze alle indringers in één keer aanwijzen.'),
       h('h3', {}, `${ROLEMOJI.undercover} Undercover`),
-      h('p', {}, 'Krijgt een woord dat erop lijkt. Niemand vertelt je dat jij undercover bent: daar moet je zelf achter komen.'),
+      h('p', {}, 'Krijgt een woord dat erop lijkt en weet dat hij of zij undercover is. Probeer niet op te vallen.'),
       h('h3', {}, `${ROLEMOJI.blanco} Meneer Blanco (optioneel)`),
       h('p', {}, 'Krijgt geen woord en moet bluffen. Word je weggestemd, dan mag je nog het burgerwoord raden. Goed geraden is gewonnen.'),
       h('h3', {}, 'Een ronde'),
@@ -160,7 +160,7 @@ function opzet() {
 
     h('h2', {}, 'Indringers'),
     h('div', { class: 'kaart' },
-      teller('Undercover', 'undercovers', 'Weet het zelf niet'),
+      teller('Undercover', 'undercovers', 'Krijgt een ander woord'),
       teller('Meneer Blanco', 'blancos', 'Krijgt geen woord')),
 
     h('h2', {}, 'Categorieën'),
@@ -199,12 +199,20 @@ function nieuweRonde() {
 /** Lange woorden krijgen kleinere letters, zodat ze niet middenin breken. */
 const woordKlasse = (woord) => (woord.split(/[\s-]/).some((deel) => deel.length > 11) ? 'woord lang' : 'woord');
 
+const ROLUITLEG = {
+  burger: 'De meesten hebben hetzelfde woord. Ontdek wie de indringers zijn.',
+  undercover: 'Jouw woord lijkt op dat van de burgers. Val niet op!',
+  blanco: 'Je hebt geen woord. Luister goed en bluf!',
+};
+
 function geheim(speler) {
-  return speler.rol === ROL.BLANCO
-    ? [h('p', { class: 'klein' }, 'Jij bent'), h('p', { class: 'woord' }, 'Meneer Blanco'),
-      h('p', { class: 'klein' }, 'Je hebt geen woord. Luister goed en bluf!')]
-    : [h('p', { class: 'klein' }, 'Jouw woord is'), h('p', { class: woordKlasse(speler.woord) }, speler.woord),
-      h('p', { class: 'klein' }, 'Onthoud het en laat niemand meekijken.')];
+  return [
+    h('p', { class: 'klein' }, 'Jij bent'),
+    h('p', { class: 'rol' }, `${ROLEMOJI[speler.rol]} ${ROLNAAM[speler.rol]}`),
+    speler.woord && h('p', { class: 'klein' }, 'Jouw woord is'),
+    speler.woord && h('p', { class: woordKlasse(speler.woord) }, speler.woord),
+    h('p', { class: 'klein' }, ROLUITLEG[speler.rol]),
+  ];
 }
 
 function uitdelen() {

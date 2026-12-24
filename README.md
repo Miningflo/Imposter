@@ -1,9 +1,11 @@
 # Imposter
 
 Nederlandstalig feestspel voor 3 tot 30 spelers op één telefoon. De burgers krijgen
-hetzelfde woord, de undercover krijgt een woord dat erop lijkt **zonder dat te weten**,
+hetzelfde woord, de undercover krijgt een woord dat erop lijkt,
 en (optioneel) krijgt Meneer Blanco niets. Na één hintronde wijst de groep in één keer alle
 indringers aan.
+
+Iedereen ziet naast het woord ook de eigen rol.
 
 Spelen: <https://miningflo.github.io/Imposter/>
 

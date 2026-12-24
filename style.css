@@ -198,6 +198,7 @@ input::placeholder { color: var(--zacht); }
 .lijst li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .lijst li > strong { min-width: 2.5ch; text-align: right; color: var(--kop); }
 
+.rol { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
 .woord.lang { font-size: clamp(1.5rem, 7.5vw, 2.3rem); }
 .woorden { flex-direction: row; flex-wrap: wrap; text-align: center; }
 .woorden > div { flex: 1 0 auto; max-width: 100%; overflow-wrap: anywhere; }
