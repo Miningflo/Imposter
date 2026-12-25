@@ -134,7 +134,8 @@ small { display: block; }
   touch-action: manipulation;
   transition: transform .1s, background-color .15s, border-color .15s;
 }
-.knop:hover:not(:disabled) { border-color: var(--kop); }
+/* Alleen met een muis: op een telefoon blijft :hover na een tik hangen. */
+@media (hover: hover) { .knop:hover:not(:disabled) { border-color: var(--kop); } }
 .knop:active:not(:disabled) { transform: scale(.97); }
 .knop.primair {
   border: 0;
@@ -173,6 +174,8 @@ input::placeholder { color: var(--zacht); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .knop.chip { min-height: 2.7rem; border-radius: 999px; font-size: .98rem; }
 .knop.chip[aria-pressed="true"] { background: var(--gekozen); border-color: var(--gekozen); color: var(--op-gekozen); }
+/* Uitgezette categorie: grijs, ook de emoji. */
+.chips .knop.chip[aria-pressed="false"] { background: transparent; color: var(--zacht); filter: grayscale(1); opacity: .7; }
 
 .fout { color: var(--rood); font-weight: 600; text-align: center; }
 .fout:empty { display: none; }
