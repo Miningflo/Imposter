@@ -24,6 +24,9 @@ test('woordparen zijn compleet en uniek', () => {
   }
   const sleutels = alle.map((p) => [...p].sort().join('|'));
   assert.equal(new Set(sleutels).size, sleutels.length);
+  // Een woord komt maar in één paar voor, anders kun je het andere woord raden.
+  const woorden = alle.flat().map((w) => w.toLowerCase());
+  assert.deepEqual(woorden.filter((w, i) => woorden.indexOf(w) !== i), []);
 });
 
 test('rolaantallen blijven geldig', () => {

@@ -8,11 +8,11 @@ export const CATEGORIEEN = [
     id: 'eten', naam: 'Eten & drinken', emoji: '🧇',
     paren: paren(`
       Stroopwafel | Speculaas
-      Hagelslag | Vlokken
+      Hagelslag | Jam
       Drop | Winegums
-      Bitterbal | Kroket
-      Frikandel | Braadworst
-      Stamppot | Hutspot
+      Bitterbal | Kaasstengel
+      Frikandel | Kroket
+      Stamppot | Stoofpot
       Erwtensoep | Tomatensoep
       Poffertjes | Pannenkoeken
       Oliebol | Appelflap
@@ -21,7 +21,7 @@ export const CATEGORIEEN = [
       Appelmoes | Appelstroop
       Vla | Yoghurt
       Beschuit | Cracker
-      Ontbijtkoek | Peperkoek
+      Ontbijtkoek | Krentenbrood
       Kapsalon | Döner
       Kibbeling | Vissticks
       Tompouce | Slagroomsoes
@@ -30,29 +30,41 @@ export const CATEGORIEEN = [
       Jenever | Wodka
       Chocomel | Fristi
       Kaas | Boter
-      Patat | Chips
+      Chips | Popcorn
       Boerenkool | Spinazie
       Gehaktbal | Slavink
       Rookworst | Knakworst
       Kaassoufflé | Loempia
-      Muisjes | Hagelslag
+      Muisjes | Suiker
       Stroop | Honing
-      Krentenbol | Rozijnenbrood
-      Kruidnoten | Pepernoten
+      Krentenbol | Eierkoek
+      Kruidnoten | Schuimpjes
       Chocoladeletter | Marsepein
-      Bossche bol | Moorkop
+      Bossche bol | Berlinerbol
       Boterkoek | Cake
       Gevulde koek | Roze koek
-      Advocaat | Slagroom
       Karnemelk | Melk
-      Ranja | Limonade
+      Ranja | Appelsap
       Zuurkool | Rode kool
       Asperges | Witlof
-      Kopstootje | Shotje
+      Kopstootje | Cocktail
       Tosti | Uitsmijter
       Sateetje | Shoarma
       Nasi | Bami
       Rijstepap | Griesmeel
+      Mandarijn | Sinaasappel
+      Aardbei | Framboos
+      Komkommer | Courgette
+      Lolly | Zuurstok
+      IJsje | Milkshake
+      Croissant | Kaneelbroodje
+      Mosterd | Ketchup
+      Wijn | Champagne
+      Fondue | Gourmetten
+      Barbecue | Picknick
+      Sushi | Poké bowl
+      Macaroni | Lasagne
+      Olijf | Augurk
     `),
   },
   {
@@ -72,18 +84,18 @@ export const CATEGORIEEN = [
       Schaatsen | Skiën
       Volkslied | Clublied
       Camping | Vakantiepark
-      Caravan | Vouwwagen
+      Caravan | Camper
       Verjaardagskring | Vergadering
       Tikkie | Factuur
-      Statiegeld | Fooi
+      Statiegeld | Spaarzegels
       Fietspad | Zebrapad
       Regenjas | Paraplu
       Markt | Braderie
       Kermis | Pretpark
       Deltawerken | Afsluitdijk
       Draaiorgel | Accordeon
-      Delfts blauw | Porselein
-      Vrijmarkt | Kofferbakverkoop
+      Delfts blauw | Kristal
+      Vrijmarkt | Kerstmarkt
       Dodenherdenking | Bevrijdingsdag
       Prinsjesdag | Verkiezingen
       Koning | Burgemeester
@@ -100,41 +112,56 @@ export const CATEGORIEEN = [
       Hagel | Sneeuw
       Mist | Motregen
       Zeeland | Friesland
+      Nijntje | Dikkie Dik
+      Jip en Janneke | Buurman en Buurman
+      Songfestival | The Voice
+      Sinterklaasjournaal | Jeugdjournaal
+      Surprise | Verlanglijstje
+      Zwemdiploma | Rijbewijs
+      Museumkaart | Bibliotheekpas
+      Koningin | Prinses
+      Belastingaangifte | Sollicitatie
     `),
   },
   {
     id: 'belgie', naam: 'België & Vlaanderen', emoji: '🍟',
     paren: paren(`
-      Frituur | Snackbar
-      Frietjes | Kroketten
+      Frituur | Foodtruck
+      Frietjes | Puree
       Mayonaise | Andalouse
       Stoofvlees | Goulash
-      Vol-au-vent | Ragout
+      Vol-au-vent | Witloofrolletjes
       Mattentaart | Rijsttaart
-      Praline | Truffel
-      Trappist | Abdijbier
+      Praline | Chocoladereep
+      Trappist | Pils
       Cuberdon | Spekje
       Atomium | Eiffeltoren
-      Manneken Pis | Standbeeld
-      Rode Duivels | Rode Panters
-      Koers | Veldrijden
-      Kot | Studio
-      Braderie | Rommelmarkt
+      Manneken Pis | Vrijheidsbeeld
+      Rode Duivels | Oranje Leeuwinnen
+      Koers | Rally
+      Kot | Jeugdherberg
+      Rommelmarkt | Veiling
       Pistolet | Sandwich
-      Speculoos | Boterwafel
       Luikse wafel | Brusselse wafel
-      Waterzooi | Vissoep
-      Bicky burger | Hamburger
-      Filet américain | Préparé
+      Waterzooi | Kippensoep
+      Bicky burger | Hotdog
+      Filet américain | Paté
       Geuze | Kriek
       Gentse Feesten | Tomorrowland
       Ardennen | Kempen
-      De Kust | De Zee
+      Oostende | Knokke
       Grote Markt | Dorpsplein
       Stripverhaal | Tekenfilm
       Kuifje | Suske en Wiske
-      Jenevercafé | Bruine kroeg
-      Fanfare | Harmonie
+      Fanfare | Rockband
+      Zandvoort | Francorchamps
+      Smurfen | Kabouters
+      Mosselen | Oesters
+      Garnaalkroket | Kaaskroket
+      Belfort | Kerktoren
+      Reus | Praalwagen
+      Brooddoos | Drinkbus
+      Chiro | Sportkamp
     `),
   },
   {
@@ -143,14 +170,14 @@ export const CATEGORIEEN = [
       Amsterdam | Venetië
       Rotterdam | Antwerpen
       Schiphol | Centraal Station
-      Texel | Terschelling
+      Texel | Urk
       Keukenhof | Botanische tuin
       Efteling | Disneyland
       Rijksmuseum | Van Gogh Museum
       Strand | Zwembad
       Bibliotheek | Boekhandel
       Ziekenhuis | Huisartsenpost
-      Supermarkt | Buurtwinkel
+      Supermarkt | Groothandel
       Bioscoop | Theater
       Sportschool | Sauna
       Kerk | Kasteel
@@ -160,7 +187,6 @@ export const CATEGORIEEN = [
       Maastricht | Luik
       Brugge | Gent
       Waddenzee | Noordzee
-      Camping | Jachthaven
       Station | Bushalte
       Tankstation | Wegrestaurant
       School | Universiteit
@@ -172,6 +198,18 @@ export const CATEGORIEEN = [
       Kringloopwinkel | Antiekwinkel
       Parkeergarage | Fietsenstalling
       Zolder | Kelder
+      Apotheek | Drogist
+      Gemeentehuis | Postkantoor
+      Gevangenis | Politiebureau
+      Wasserette | Stomerij
+      Speeltuin | Schoolplein
+      Bakkerij | Slagerij
+      Snackbar | IJssalon
+      Hotel | Vakantiehuis
+      Volendam | Giethoorn
+      Veluwe | Biesbosch
+      IJsbaan | Skihal
+      Stadion | Concertzaal
     `),
   },
   {
@@ -195,7 +233,7 @@ export const CATEGORIEEN = [
       Mus | Merel
       Specht | Uil
       Zwaan | Flamingo
-      Hert | Ree
+      Hert | Eland
       Eekhoorn | Hamster
       Bever | Das
       Kip | Kalkoen
@@ -207,6 +245,18 @@ export const CATEGORIEEN = [
       Aap | Luiaard
       Krab | Kreeft
       Vleermuis | Zwaluw
+      Olifant | Neushoorn
+      Giraf | Kameel
+      Pinguïn | Struisvogel
+      Krokodil | Hagedis
+      Panda | Koala
+      Zebra | Pony
+      Kwal | Inktvis
+      Lieveheersbeestje | Vlinder
+      Goudvis | Cavia
+      Parkiet | Kanarie
+      Muis | Rat
+      Teek | Vlo
     `),
   },
   {
@@ -214,7 +264,7 @@ export const CATEGORIEEN = [
     paren: paren(`
       Fiets | Step
       Kaasschaaf | Dunschiller
-      Flessenlikker | Spatel
+      Flessenlikker | Pollepel
       Stofzuiger | Bezem
       Theedoek | Handdoek
       Dekbed | Slaapzak
@@ -224,18 +274,18 @@ export const CATEGORIEEN = [
       Laptop | Tablet
       Kaars | Zaklamp
       Koelkast | Vriezer
-      Vergiet | Zeef
+      Vergiet | Trechter
       Rugzak | Koffer
       Bril | Verrekijker
       Fietsbel | Claxon
-      Fietsslot | Hangslot
-      Kaasplank | Snijplank
+      Fietsslot | Alarm
+      Kaasplank | Dienblad
       Waterkoker | Koffiezetapparaat
       Wasmachine | Vaatwasser
       Frituurpan | Airfryer
       Wasknijper | Paperclip
       Emmer | Gieter
-      Ladder | Trap
+      Ladder | Roltrap
       Hamer | Schroevendraaier
       Balpen | Potlood
       Agenda | Kalender
@@ -245,6 +295,19 @@ export const CATEGORIEEN = [
       Schommel | Hangmat
       Kliko | Prullenbak
       Sjaal | Stropdas
+      Tandenborstel | Haarborstel
+      Schaar | Mes
+      Wekker | Horloge
+      Lampion | Ballon
+      Afstandsbediening | Gamecontroller
+      Broodrooster | Tosti-ijzer
+      Oven | Magnetron
+      Deurmat | Tapijt
+      Gordijn | Rolluik
+      Thermosfles | Drinkbeker
+      Rollator | Kinderwagen
+      Skateboard | Surfplank
+      Ventilator | Airco
     `),
   },
   {
@@ -262,7 +325,7 @@ export const CATEGORIEEN = [
       Festival | Concert
       Juf | Oppas
       Huisarts | Tandarts
-      Bakker | Banketbakker
+      Bakker | Kok
       Boer | Tuinman
       Brandweerman | Politieagent
       Kapper | Schoonheidsspecialist
@@ -272,18 +335,29 @@ export const CATEGORIEEN = [
       Dammen | Schaken
       Kwartetten | Memory
       Puzzelen | Breien
-      Vissen | Kamperen
+      Vissen | Jagen
       Zeilen | Roeien
       Hardlopen | Wandelen
       Kaatsen | Squash
       Tuinieren | Klussen
       Loodgieter | Elektricien
-      Postbode | Pakketbezorger
+      Postbode | Krantenjongen
       Buschauffeur | Treinconducteur
       Dierenarts | Verpleegkundige
       Advocaat | Rechter
       Slager | Visboer
       Dominee | Pastoor
+      Monopoly | Risk
+      Bingo | Loterij
+      Yoga | Gymnastiek
+      Judo | Boksen
+      Zwemmen | Duiken
+      Skeeleren | Paardrijden
+      Piloot | Kapitein
+      Clown | Goochelaar
+      Fotograaf | Schilder
+      Makelaar | Notaris
+      Timmerman | Metselaar
     `),
   },
 ];
